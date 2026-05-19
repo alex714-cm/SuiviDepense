@@ -1,0 +1,413 @@
+/* 
+ * DESIGN SYSTEM & GLOBAL STYLES
+ * SuiviDepense Application
+ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- Thème Clair (Par défaut) --- */
+:root {
+  --primary: #4a3aff;
+  --secondary: #9747ff;
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --text-main: #2d3436;
+  --text-muted: #636e72;
+  --income: #2ecc71;
+  --expense: #e74c3c;
+  --card-bg: #ffffff;
+  --sidebar-active-bg: #ffffff;
+  --input-bg: #ffffff;
+  --border-color: rgba(0,0,0,0.05);
+  --alert-danger-bg: rgba(239, 68, 68, 0.1);
+  --alert-danger-text: #B91C1C;
+  --alert-warning-bg: rgba(245, 158, 11, 0.1);
+  --alert-warning-text: #D97706;
+  --alert-success-bg: rgba(16, 185, 129, 0.1);
+  --alert-success-text: #047857;
+}
+
+/* --- Thème Sombre (Activé par [data-theme='dark']) --- */
+[data-theme='dark'] {
+  --primary: #7c71ff;
+  --secondary: #b074ff;
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --glass-bg: rgba(30, 41, 59, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --income: #34d399;
+  --expense: #fb7185;
+  --card-bg: #1e293b;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.1);
+  --input-bg: #1e272e;
+  --border-color: rgba(255,255,255,0.05);
+  --alert-danger-bg: rgba(239, 68, 68, 0.2);
+  --alert-danger-text: #f87171;
+  --alert-warning-bg: rgba(245, 158, 11, 0.2);
+  --alert-warning-text: #fbbf24;
+  --alert-success-bg: rgba(16, 185, 129, 0.2);
+  --alert-success-text: #34d399;
+}
+
+/* Ajustements Navbar pour le mode sombre */
+[data-theme='dark'] .custom-navbar {
+    background: rgba(15, 23, 42, 0.85);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .nav-lnk {
+    color: #94a3b8;
+}
+
+[data-theme='dark'] .nav-lnk:hover, [data-theme='dark'] .nav-lnk.active {
+    color: var(--primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='dark'] .nav-user-pill {
+    background: rgba(255, 255, 255, 0.05);
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='dark'] .nav-menu-collapsible {
+    background: transparent;
+    border-color: transparent;
+}
+
+@media (max-width: 991px) {
+    [data-theme='dark'] .nav-menu-collapsible {
+        background: #0f172a;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+[data-theme='dark'] .nav-hamburger {
+    color: #f8fafc;
+}
+
+/* --- Styles de base du Body --- */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--text-main);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* --- Layout Principal --- */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* Sidebar avec effet de flou (Glassmorphism) */
+.sidebar {
+  width: 280px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  transition: background 0.3s, border 0.3s;
+}
+
+/* Contenu Principal avec effet de flou */
+.main-content {
+  flex: 1;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  transition: background 0.3s, border 0.3s;
+}
+
+/* Cartes avec effet de verre */
+.glass-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+  transition: transform 0.2s, background 0.3s, border 0.3s;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+}
+
+/* --- Navigation & Liens --- */
+.nav-link-custom {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.nav-link-custom i {
+  margin-right: 12px;
+  font-size: 1.2rem;
+}
+
+.nav-link-custom.active, .nav-link-custom:hover {
+  background: var(--sidebar-active-bg);
+  color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.income-text { color: var(--income); }
+.expense-text { color: var(--expense); }
+
+/* --- Correctifs Mode Sombre pour Bootstrap --- */
+[data-theme='dark'] .form-control, 
+[data-theme='dark'] .form-select {
+  background-color: var(--input-bg);
+  border-color: var(--glass-border);
+  color: var(--text-main);
+}
+
+[data-theme='dark'] .form-control:focus, 
+[data-theme='dark'] .form-select:focus {
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  border-color: var(--primary);
+}
+
+[data-theme='dark'] .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+[data-theme='dark'] .table {
+  color: var(--text-main);
+}
+
+[data-theme='dark'] .table-light {
+  --bs-table-bg: rgba(255,255,255,0.05);
+  color: var(--text-main);
+}
+
+[data-theme='dark'] .modal-content {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+}
+
+[data-theme='dark'] .text-dark {
+  color: var(--text-main) !important;
+}
+
+[data-theme='dark'] .bg-light {
+  background-color: rgba(255,255,255,0.05) !important;
+}
+
+[data-theme='dark'] .text-muted {
+  color: var(--text-muted) !important;
+}
+
+
+/* --- Utilitaires & Animations --- */
+.content-wrapper {
+    padding-top: 70px;
+}
+
+.fade-in { animation: fadeIn 0.5s ease-in; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+
+/* --- Styles de la Barre de Navigation Personnalisée --- */
+.custom-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1050;
+    padding: 0;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: all 0.35s ease;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+}
+
+.nav-logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 6px 16px rgba(74, 58, 255, 0.2);
+    flex-shrink: 0;
+}
+
+.nav-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+.nav-brand span { color: var(--text-main); }
+
+.nav-lnk {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+    font-size: 0.95rem;
+}
+
+.nav-lnk:hover, .nav-lnk.active { 
+    color: var(--primary); 
+    background: var(--sidebar-active-bg); 
+}
+
+/* Pilule utilisateur avec avatar */
+.nav-user-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--sidebar-active-bg);
+    padding: 6px 16px 6px 6px;
+    border-radius: 50px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: all 0.25s ease;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid var(--glass-border);
+}
+
+.nav-user-pill:hover { 
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.nav-avatar-img {
+    width: 32px; 
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+}
+
+/* Bouton de déconnexion animé */
+.nav-logout-btn {
+    width: 40px; 
+    height: 40px;
+    border-radius: 50px;
+    border: none;
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.nav-logout-btn:hover { 
+    background: #ef4444; 
+    color: white; 
+    transform: rotate(8deg); 
+}
+
+/* Menu hamburger pour mobile */
+.nav-hamburger {
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+@media (max-width: 991px) {
+    .nav-menu-collapsible {
+        background: var(--card-bg);
+        position: fixed;
+        top: 70px;
+        left: 15px;
+        right: 15px;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        border: 1px solid var(--glass-border);
+    }
+    .nav-menu-collapsible.show {
+        display: flex;
+    }
+}
+
+
+/* --- Barre de Recherche Bootstrap & Hover --- */
+.search-input-group-modern {
+    max-width: 400px;
+    width: 100%;
+}
+
+.search-input-group-modern .form-control {
+    border-top-left-radius: 50px !important;
+    border-bottom-left-radius: 50px !important;
+    padding-left: 20px !important;
+    border: 1px solid var(--glass-border) !important;
+    background: var(--input-bg) !important;
+    color: var(--text-main) !important;
+    height: 45px;
+}
+
+.search-input-group-modern .btn-search {
+    border-top-right-radius: 50px !important;
+    border-bottom-right-radius: 50px !important;
+    padding-left: 25px !important;
+    padding-right: 25px !important;
+    font-weight: 600 !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease !important;
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: white !important;
+    height: 45px;
+}
+
+.search-input-group-modern .btn-search:hover {
+    background-color: var(--secondary) !important;
+    border-color: var(--secondary) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(151, 71, 255, 0.3);
+}
+
+[data-theme='dark'] .search-input-group-modern .form-control {
+    background-color: var(--input-bg) !important;
+    border-color: var(--glass-border) !important;
+}

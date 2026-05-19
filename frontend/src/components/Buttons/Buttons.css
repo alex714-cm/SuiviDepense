@@ -1,0 +1,85 @@
+/* 
+ * SYSTÈME DE BOUTONS PERSONNALISÉS
+ * Styles réutilisables pour les actions de l'application
+ */
+
+:root {
+    --primary-color: #4a3aff;
+    --danger-color: #ff4757;
+}
+
+/* Style de base commun : arrondis (pill), gras, et animations fluides */
+.btn-custom-base {
+    border-radius: 50px !important;
+    padding: 10px 25px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* --- BOUTON PRIMAIRE --- 
+ * Plein par défaut, devient outline et s'élève au survol 
+ */
+.btn-primary-custom {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border: 2px solid var(--primary-color) !important;
+}
+
+.btn-primary-custom:hover {
+    background-color: transparent !important;
+    color: var(--primary-color) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(74, 58, 255, 0.2);
+}
+
+/* --- BOUTON RETOUR --- 
+ * Design minimaliste blanc, devient rouge avec un léger mouvement à gauche au survol 
+ */
+.btn-back-custom {
+    background: white !important;
+    color: #333 !important;
+    border: 1px solid #eee !important;
+    width: 45px;
+    height: 45px;
+    padding: 0 !important;
+}
+
+.btn-back-custom:hover {
+    background: var(--danger-color) !important;
+    color: white !important;
+    border-color: var(--danger-color) !important;
+    transform: translateX(-3px);
+}
+
+/* --- BOUTON DANGER --- 
+ * Utilisé pour les suppressions, suit le même comportement que le bouton primaire 
+ */
+.btn-danger-custom {
+    background-color: var(--danger-color) !important;
+    color: white !important;
+    border: 2px solid var(--danger-color) !important;
+}
+
+.btn-danger-custom:hover {
+    background-color: transparent !important;
+    color: var(--danger-color) !important;
+    transform: translateY(-2px);
+}
+
+/* --- BOUTON OUTLINE --- 
+ * Inversion des couleurs au survol (vide -> plein) 
+ */
+.btn-outline-custom {
+    background-color: transparent !important;
+    color: var(--primary-color) !important;
+    border: 2px solid var(--primary-color) !important;
+}
+
+.btn-outline-custom:hover {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}

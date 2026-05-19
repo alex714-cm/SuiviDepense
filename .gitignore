@@ -1,0 +1,32 @@
+# Root gitignore to prevent committing IDE and build directories
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*.DS_Store
+
+# Backend Java build files
+backend/target/
+backend/.project
+backend/.classpath
+backend/.settings/
+backend/*.iml
+
+# Frontend build and dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+
+# Other system files
+Thumbs.db
+db/
