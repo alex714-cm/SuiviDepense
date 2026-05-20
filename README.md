@@ -1,6 +1,6 @@
 # SuiviDepense - Suivi des Dépenses Personnelles
 
-**Projet réalisé par l'étudiant : Alae Sa**
+**Projet réalisé par l'étudiant : Alae Sassi**
 
 Ce projet est une application web de suivi des dépenses personnelles, comprenant un backend robuste développé en **Spring Boot (Java)** et un frontend dynamique moderne développé avec **React (Vite)**.
 
