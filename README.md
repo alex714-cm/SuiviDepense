@@ -32,8 +32,8 @@ Par défaut, le fichier `backend/src/main/resources/application.properties` est 
 
 ```properties
 spring.datasource.url=jdbc:oracle:thin:@localhost:1521:xe
-spring.datasource.username=depenses
-spring.datasource.password=sys
+spring.datasource.username=${DB_USERNAME:}
+spring.datasource.password=${DB_PASSWORD:}
 spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
 spring.jpa.hibernate.ddl-auto=update
 ```
